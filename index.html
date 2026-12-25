@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ehliyet Kartım — Akıllı Sınav Kartları</title>
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Üst Başlık Çubuğu -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="./icon-192.png" alt="" />
+        </div>
+        <div>
+          <h1 class="brand-title">Ehliyet Kartım</h1>
+          <p class="brand-sub" id="topbarSubtitle">MEB e-Sınav Akıllı Hazırlık</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="streak-pill" id="streakPill" title="Günlük Çalışma Serisi">
+          <span class="streak-fire">🔥</span>
+          <span id="streakCount">0</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Tema değiştir" title="Gece / Gündüz Modu">🌙</button>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="main-content">
+
+      <!-- 1. ANA SAYFA -->
+      <section class="view active" id="view-home" aria-label="Ana Sayfa">
+        <!-- Günlük Hedef Kartı -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="hero-badge">Bugünkü Hedefin</span>
+              <h2 class="hero-heading" id="heroGreeting">Sınava 1 adım daha yaklaş!</h2>
+            </div>
+            <div class="goal-ring-wrap">
+              <svg class="goal-ring" viewBox="0 0 64 64">
+                <circle class="goal-ring-bg" cx="32" cy="32" r="26"></circle>
+                <circle class="goal-ring-fill" id="goalRingFill" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+              </svg>
+              <span class="goal-ring-text" id="goalRingText">0/15</span>
+            </div>
+          </div>
+          <p class="hero-desc" id="heroDesc">Günde 15 kart çalışarak 1 haftada tüm temel konuları bitirebilirsin.</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-white" id="btnQuickStudy">⚡ Kart Çalışmaya Başla</button>
+            <button class="btn btn-glass" id="btnQuickQuiz">📝 10 Soruluk Test</button>
+          </div>
+        </div>
+
+        <!-- Sınav Tarihi Geri Sayımı -->
+        <button class="countdown-card" id="countdownCard">
+          <div class="countdown-left">
+            <span class="countdown-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4.5" width="18" height="16.5" rx="3"></rect>
+                <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
+                <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <div>
+              <strong id="countdownTitle">Sınav tarihini ekle</strong>
+              <span id="countdownSub">Sana özel geri sayım ve hazırlık yüzdesi hesaplayalım</span>
+            </div>
+          </div>
+          <div class="countdown-right">
+            <span class="countdown-badge" id="countdownBadge">Seç →</span>
+          </div>
+        </button>
+
+        <!-- Tekrar Önerisi (Varsa görünür) -->
+        <button class="review-banner hidden" id="homeReviewBanner">
+          <div class="review-banner-left">
+            <span class="review-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+              </svg>
+            </span>
+            <div>
+              <strong id="reviewBannerTitle">Tekrar bekleyen konuların var</strong>
+              <span id="reviewBannerSub">Kısa bir tekrarla bilgilerini kalıcı hale getir</span>
+            </div>
+          </div>
+          <span class="review-arrow">→</span>
+        </button>
+
+        <!-- Genel İlerleme Şeridi -->
+        <div class="stats-strip">
+          <div class="stat-box">
+            <span class="stat-val" id="statMastered">0</span>
+            <span class="stat-lbl">Öğrenilen Kart</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statQuizzes">0</span>
+            <span class="stat-lbl">Çözülen Test</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statBestScore">—</span>
+            <span class="stat-lbl">En İyi Puan</span>
+          </div>
+        </div>
+
+        <!-- Kategoriler -->
+        <div class="section-header">
+          <h3>Konular</h3>
+          <span class="section-hint">Kategori seçip çalış</span>
+        </div>
+        <div class="category-list" id="homeCategoryList"></div>
+
+        <!-- Reklamsız Pro Teaser (Gelir Modeli) -->
+        <div class="pro-card" id="openProModalBtn" role="button" tabindex="0">
+          <div class="pro-badge">PRO</div>
+          <div class="pro-text">
+            <strong>Reklamsız Çalış + 500 Ekstra Çıkmış Soru</strong>
+            <span>Tek seferlik paketle dikkatin dağılmadan hazırlan</span>
+          </div>
+          <span class="pro-arrow">›</span>
+        </div>
+      </section>
+
+      <!-- 2. KARTLAR (SWIPE FLASHCARDS) -->
+      <section class="view" id="view-cards" aria-label="Bilgi Kartları">
+        <div class="chips-bar" id="cardCategoryChips"></div>
+
+        <div class="deck-meta">
+          <span id="deckCounter">1 / 48</span>
+          <div class="deck-progress-track">
+            <div class="deck-progress-bar" id="deckProgressBar"></div>
+          </div>
+          <button class="text-btn" id="btnShuffleDeck" title="Kartları Karıştır">🔀 Karıştır</button>
+        </div>
+
+        <!-- Kart Alanı -->
+        <div class="card-stage" id="cardStage">
+          <div class="swipe-card" id="activeCard">
+            <div class="swipe-stamp stamp-know" id="stampKnow">BİLİYORUM ✓</div>
+            <div class="swipe-stamp stamp-repeat" id="stampRepeat">TEKRAR ET ↺</div>
+
+            <div class="card-inner" id="cardInner">
+              <!-- Ön Yüz -->
+              <div class="card-face card-front">
+                <div class="card-face-top">
+                  <span class="card-cat-tag" id="cardCatTag">Trafik Levhaları</span>
+                  <span class="card-status-tag" id="cardStatusTag">Yeni</span>
+                </div>
+                <div class="card-visual" id="cardVisual"></div>
+                <p class="card-question" id="cardFrontText"></p>
+                <div class="tap-hint">👆 Cevabı görmek için karta dokun</div>
+              </div>
+
+              <!-- Arka Yüz -->
+              <div class="card-face card-back">
+                <div class="card-face-top">
+                  <span class="card-cat-tag" id="cardCatTagBack">Cevap</span>
+                  <span class="card-flip-back">↺ Ön yüz</span>
+                </div>
+                <div class="card-answer-box">
+                  <div class="card-answer-label">DOĞRU BİLGİ</div>
+                  <p class="card-answer" id="cardBackText"></p>
+                </div>
+                <div class="card-tip-box">
+                  <div class="card-tip-label">💡 SINAV İPUCU</div>
+                  <p class="card-tip" id="cardTipText"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deste Tamamlandı Ekranı -->
+          <div class="deck-done hidden" id="deckDone">
+            <div class="done-emoji">🎉</div>
+            <h3>Harika Gidiyorsun!</h3>
+            <p id="deckDoneText">Bu destedeki tüm kartları inceledin.</p>
+            <div class="done-stats">
+              <div class="done-pill green"><strong id="doneKnownCount">0</strong> Biliyorum</div>
+              <div class="done-pill red"><strong id="doneRepeatCount">0</strong> Tekrar Et</div>
+            </div>
+            <div class="done-actions">
+              <button class="btn btn-primary" id="btnReviewSessionRepeat">Tekrar Edilecekleri Çalış</button>
+              <button class="btn btn-outline" id="btnRestartDeck">Desteyi Baştan Başlat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alt Aksiyon Butonları -->
+        <div class="swipe-controls" id="swipeControls">
+          <button class="ctrl-btn ctrl-repeat" id="btnSwipeLeft" aria-label="Tekrar Et">
+            <span class="ctrl-icon">↺</span>
+            <span>Tekrar Et</span>
+          </button>
+          <button class="ctrl-btn ctrl-flip" id="btnFlipCard" aria-label="Kartı Çevir">
+            <span class="ctrl-icon">🔄</span>
+            <span>Cevap</span>
+          </button>
+          <button class="ctrl-btn ctrl-know" id="btnSwipeRight" aria-label="Biliyorum">
+            <span class="ctrl-icon">✓</span>
+            <span>Biliyorum</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. MİNİ TEST & 50 SORULUK e-SINAV -->
+      <section class="view" id="view-quiz" aria-label="Sınav ve Mini Test">
+        <!-- Test Seçim Ekranı -->
+        <div id="quizSetup">
+          <!-- 50 Soruluk Gerçek MEB e-Sınav Simülasyonu -->
+          <div class="exam-hero-card">
+            <div class="exam-hero-top">
+              <span class="exam-hero-badge">🏆 GERÇEK MEB FORMATI</span>
+              <span class="exam-hero-meta">⏱ 45 dk • 50 Soru</span>
+            </div>
+            <h2>Gerçek e-Sınav Simülasyonu</h2>
+            <p>Resmi dağılımla (23 Trafik, 12 İlk Yardım, 9 Motor, 6 Adab) kendini gerçek sınavda gibi test et. Baraj: <strong>70 puan</strong>.</p>
+            <button class="btn btn-white btn-full" id="btnStartFullExam">🚦 50 Soruluk e-Sınava Başla</button>
+          </div>
+
+          <!-- Levha Avı 60 sn Hızlı Oyun Modu -->
+          <div class="game-hero-card">
+            <div class="game-hero-top">
+              <span class="game-hero-badge">⚡ HIZLI OYUN</span>
+              <span class="game-record-pill" id="signGameBestPill">🏆 Rekor: 0</span>
+            </div>
+            <h2>Levha Avı — 60 Saniye</h2>
+            <p>32 trafik levhası ve gösterge ışığını zamana karşı bil, kombo yap, her 5 seride <strong>+3 saniye</strong> kazan!</p>
+            <button class="btn btn-white btn-full" id="btnStartSignGame">🎮 Levha Avına Başla</button>
+          </div>
+
+          <div class="quiz-intro-card">
+            <span class="quiz-intro-badge">Hızlı Pratik</span>
+            <h2>10 Soruluk Mini Test</h2>
+            <p>Her soruda anında açıklamalı çözüm gör. Yanlışların otomatik <strong>Tekrarım</strong> kutusuna eklenir.</p>
+            <button class="btn btn-primary btn-full" id="btnStartMixedQuiz">⚡ Karma 10 Soruluk Test Başlat</button>
+          </div>
+
+          <div class="section-header">
+            <h3>Konuya Göre Mini Test</h3>
+          </div>
+          <div class="quiz-cat-grid" id="quizCategoryGrid"></div>
+        </div>
+
+        <!-- 50 Soruluk Aktif e-Sınav Ekranı -->
+        <div id="examActive" class="hidden">
+          <div class="exam-topbar">
+            <button class="text-btn" id="btnExitExam">✕ Çık</button>
+            <div class="exam-timer" id="examTimerPill">⏱ 45:00</div>
+            <button class="btn btn-primary btn-sm" id="btnFinishExam">Bitir</button>
+          </div>
+
+          <div class="exam-nav-row">
+            <div class="exam-nav-strip" id="examNavStrip"></div>
+            <button class="exam-grid-btn" id="btnOpenExamGrid" title="Tüm 50 soruyu gör">☰ 50</button>
+          </div>
+
+          <div class="quiz-question-card">
+            <div class="exam-q-head">
+              <span class="card-cat-tag" id="examCatTag">Trafik</span>
+              <span class="exam-q-num" id="examQNum">Soru 1 / 50</span>
+              <button class="flag-btn" id="btnFlagExamQ" title="Sonra tekrar bakmak için işaretle">☆ İşaretle</button>
+            </div>
+            <div class="quiz-visual" id="examVisual"></div>
+            <p class="quiz-q-text" id="examQuestionText"></p>
+          </div>
+
+          <div class="quiz-options" id="examOptions"></div>
+
+          <div class="exam-footer-nav">
+            <button class="btn btn-outline" id="btnExamPrev">← Önceki</button>
+            <span class="exam-answered-meta" id="examAnsweredMeta">0 / 50</span>
+            <button class="btn btn-primary" id="btnExamNext">Sonraki →</button>
+          </div>
+        </div>
+
+        <!-- 50 Soruluk e-Sınav MEB Karne Ekranı -->
+        <div id="examResult" class="hidden">
+          <div class="result-card">
+            <div class="result-badge" id="examStatusBadge">SINAVI GEÇTİN!</div>
+            <div class="result-score-circle" id="examScoreCircle">
+              <span id="examScoreNum">84</span>
+              <small>PUAN</small>
+            </div>
+            <h3 id="examResultHeadline">Tebrikler, ehliyete hazırsın!</h3>
+            <p id="examResultSubtext"></p>
+
+            <div class="exam-summary-pills">
+              <div class="exam-pill green"><strong id="examCorrectVal">0</strong> Doğru</div>
+              <div class="exam-pill red"><strong id="examWrongVal">0</strong> Yanlış</div>
+              <div class="exam-pill gray"><strong id="examBlankVal">0</strong> Boş</div>
+            </div>
+
+            <div class="exam-breakdown" id="examBreakdown"></div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary btn-full hidden" id="btnToggleExamReview">🔍 Yanlış & Boş Soruları İncele</button>
+              <button class="btn btn-outline btn-full" id="btnBackToQuizSetup">Sınav Menüsüne Dön</button>
+            </div>
+          </div>
+
+          <div class="exam-review-list hidden" id="examReviewList"></div>
+        </div>
+
+        <!-- Levha Avı Aktif Oyun Ekranı -->
+        <div id="signGameActive" class="hidden">
+          <div class="exam-topbar">
+            <button class="text-btn" id="btnExitSignGame">✕ Çık</button>
+            <div class="exam-timer" id="signGameTimer">⏱ 60 sn</div>
+            <div class="game-score-pill" id="signGameScore">0 p</div>
+          </div>
+
+          <div class="deck-progress-track mb-14">
+            <div class="deck-progress-bar game-bar" id="signGameBar"></div>
+          </div>
+
+          <div class="game-stage-card" id="signGameStage">
+            <div class="game-stage-meta">
+              <span class="game-combo-pill" id="signGameCombo">🔥 Seri: 0</span>
+              <span class="game-float-bonus hidden" id="signGameBonus">+10</span>
+            </div>
+            <div class="game-sign-wrap" id="signGameVisual"></div>
+            <p class="game-prompt">Bu işaret / gösterge nedir?</p>
+          </div>
+
+          <div class="game-options-grid" id="signGameOptions"></div>
+        </div>
+
+        <!-- Levha Avı Oyun Sonu Ekranı -->
+        <div id="signGameResult" class="hidden">
+          <div class="result-card">
+            <div class="result-badge pass hidden" id="signGameNewRecord">🏆 YENİ REKOR!</div>
+            <div class="result-score-circle">
+              <span id="signGameFinalScore">0</span>
+              <small>PUAN</small>
+            </div>
+            <h3 id="signGameResultTitle">Süre Doldu!</h3>
+            <p id="signGameResultSub">En yüksek rekorun: 0 puan</p>
+
+            <div class="exam-summary-pills">
+              <div class="exam-pill green"><strong id="signGameCorrectVal">0</strong> Doğru</div>
+              <div class="exam-pill red"><strong id="signGameWrongVal">0</strong> Yanlış</div>
+              <div class="exam-pill gray"><strong id="signGameMaxComboVal">0</strong> Maks Seri</div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary btn-full" id="btnReplaySignGame">🔁 Tekrar Oyna</button>
+              <button class="btn btn-outline btn-full" id="btnBackFromSignGame">Sınav Menüsüne Dön</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktif Mini Test Ekranı -->
+        <div id="quizActive" class="hidden">
+          <div class="quiz-top-row">
+            <button class="text-btn" id="btnExitQuiz">✕ Çık</button>
+            <span class="quiz-counter" id="quizCounter">Soru 1 / 10</span>
+            <span class="quiz-score-live" id="quizLiveScore">0 Doğru</span>
+          </div>
+          <div class="deck-progress-track mb-14">
+            <div class="deck-progress-bar" id="quizProgressBar"></div>
+          </div>
+
+          <div class="quiz-question-card">
+            <span class="card-cat-tag" id="quizCatTag">Trafik</span>
+            <div class="quiz-visual" id="quizVisual"></div>
+            <p class="quiz-q-text" id="quizQuestionText"></p>
+          </div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="quiz-feedback hidden" id="quizFeedback">
+            <strong id="quizFeedbackTitle"></strong>
+            <p id="quizFeedbackText"></p>
+            <button class="btn btn-primary btn-full" id="btnNextQuestion">Sonraki Soru →</button>
+          </div>
+        </div>
+
+        <!-- Test Sonuç Ekranı -->
+        <div id="quizResult" class="hidden">
+          <div class="result-card">
+            <div class="result-badge" id="resultStatusBadge">SINAVI GEÇTİN!</div>
+            <div class="result-score-circle" id="resultScoreCircle">
+              <span id="resultScoreNum">80</span>
+              <small>PUAN</small>
+            </div>
+            <h3 id="resultHeadline">Tebrikler, çok iyi gidiyorsun!</h3>
+            <p id="resultSubtext">10 soruda 8 doğru, 2 yanlış yaptın.</p>
+            <div class="result-actions">
+              <button class="btn btn-primary btn-full hidden" id="btnGoReviewWrong">🎯 Yanlışlarımı Tekrar Et</button>
+              <button class="btn btn-outline btn-full" id="btnRetryQuiz">Yeni Mini Test Çöz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TEKRARIM & AYARLAR -->
+      <section class="view" id="view-review" aria-label="Tekrarım ve Ayarlar">
+        <div class="section-header">
+          <h3>Akıllı Tekrar Kutusu</h3>
+          <span class="section-hint" id="reviewTotalBadge">0 öğe</span>
+        </div>
+
+        <div class="review-summary-grid">
+          <div class="review-stat-card">
+            <div class="review-stat-num" id="reviewCardsCount">0</div>
+            <div class="review-stat-lbl">Tekrar Kartı</div>
+            <button class="btn btn-primary btn-sm" id="btnPracticeRepeatCards">Kartları Çalış</button>
+          </div>
+          <div class="review-stat-card">
+            <div class="review-stat-num" id="reviewWrongQCount">0</div>
+            <div class="review-stat-lbl">Yanlış Soru</div>
+            <button class="btn btn-outline btn-sm" id="btnPracticeWrongQuestions">Soruları Çöz</button>
+          </div>
+        </div>
+
+        <div class="empty-review hidden" id="emptyReviewState">
+          <div class="empty-emoji">🌟</div>
+          <strong>Tekrar bekleyen hatan yok!</strong>
+          <p>Kartlarda sola kaydırdığın veya testte yanlış yaptığın tüm konular burada kare düğmeler halinde toplanır.</p>
+        </div>
+
+        <div class="section-header mt-16 hidden" id="reviewTopicsHeader">
+          <h3>Konuya Göre Tekrar Et</h3>
+          <span class="section-hint">Konuya dokunup başla</span>
+        </div>
+        <div class="review-topic-grid" id="reviewTopicGrid"></div>
+
+        <!-- Ayarlar -->
+        <div class="section-header mt-24">
+          <h3>Çalışma Ayarları</h3>
+        </div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div>
+              <strong>Günlük Kart Hedefi</strong>
+              <span>Her gün ulaşmak istediğin hedef</span>
+            </div>
+            <select id="dailyGoalSelect" class="setting-select" aria-label="Günlük kart hedefi">
+              <option value="10">10 Kart</option>
+              <option value="15" selected>15 Kart</option>
+              <option value="25">25 Kart</option>
+              <option value="40">40 Kart</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Ses Efektleri</strong>
+              <span>Kart çevirme, doğru cevap ve kutlama sesleri</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnSettingsSound">Açık 🔊</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Gece Modu</strong>
+              <span>Akşam çalışırken gözünü yormaz</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnSettingsTheme">Değiştir</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>İlerlemeyi Sıfırla</strong>
+              <span>Tüm öğrenme ve test kayıtlarını siler</span>
+            </div>
+            <button class="btn btn-danger-outline btn-sm" id="btnResetProgress">Sıfırla</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- AdMob Banner Alanı (Play Store'da gerçek reklam birimi buraya bağlanır) -->
+    <div class="ad-banner" id="adBanner" role="region" aria-label="Reklam Alanı">
+      <span class="ad-tag">REKLAM</span>
+      <span class="ad-copy">AdMob Test Banner • Play Store'da gelir alanı</span>
+      <button class="ad-remove" id="adRemoveBtn">Kaldır</button>
+    </div>
+
+    <!-- Alt Navigasyon Çubuğu -->
+    <nav class="bottom-nav" aria-label="Alt Menü">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Ana Sayfa</span>
+      </button>
+      <button class="nav-item" data-view="cards">
+        <span class="nav-icon">🃏</span>
+        <span class="nav-label">Kartlar</span>
+      </button>
+      <button class="nav-item" data-view="quiz">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">Sınav & Test</span>
+      </button>
+      <button class="nav-item" data-view="review">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Tekrarım</span>
+        <span class="nav-badge hidden" id="navReviewBadge">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PRO / Reklamsız Modal -->
+  <div class="modal-backdrop hidden" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="closeProModal" aria-label="Kapat">✕</button>
+      <div class="modal-pro-pill">EHLİYET KARTIM PRO</div>
+      <h3 id="proModalTitle">Sınavı İlk Seferde Geç</h3>
+      <ul class="pro-features">
+        <li>✓ Tüm banner ve geçiş reklamlarını kalıcı kaldır</li>
+        <li>✓ 500+ güncel MEB çıkmış soru ve animasyonlu levha seti</li>
+        <li>✓ Gerçek zamanlı 50 soruluk e-Sınav simülasyonu</li>
+        <li>✓ İnternetsiz (offline) sınırsız kullanım</li>
+      </ul>
+      <button class="btn btn-primary btn-full" id="btnSimulatePro">Önizleme: Tek Seferlik ₺79,90</button>
+      <p class="modal-note">Play Store sürümünde Google Play Faturalandırma ile aktif olacaktır.</p>
+    </div>
+  </div>
+
+  <!-- Konu Tekrar Seçim Modalı (Aynı konuda hem kart hem soru varsa) -->
+  <div class="modal-backdrop hidden" id="topicReviewModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="closeTopicModal" aria-label="Kapat">✕</button>
+      <div class="topic-modal-head">
+        <span class="topic-modal-icon" id="topicModalIcon">🛑</span>
+        <h3 id="topicModalTitle">Trafik Levhaları</h3>
+      </div>
+      <p class="topic-modal-desc">Bu konuda hem tekrar edilecek kartların hem de yanlış test soruların var. Hangisiyle başlamak istersin?</p>
+      <div class="topic-modal-actions">
+        <button class="btn btn-primary btn-full" id="btnTopicModalCards">🃏 Tekrar Kartlarını Çalış</button>
+        <button class="btn btn-outline btn-full" id="btnTopicModalQuiz">📝 Yanlış Soruları Çöz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sınav Tarihi Modalı -->
+  <div class="modal-backdrop hidden" id="examDateModal" role="dialog" aria-modal="true" aria-labelledby="examDateModalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="closeExamDateModal" aria-label="Kapat">✕</button>
+      <div class="topic-modal-head">
+        <span class="countdown-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4.5" width="18" height="16.5" rx="3"></rect>
+            <line x1="16" y1="2.5" x2="16" y2="6.5"></line>
+            <line x1="8" y1="2.5" x2="8" y2="6.5"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <h3 id="examDateModalTitle">Sınav Tarihini Seç</h3>
+      </div>
+      <p class="topic-modal-desc">Ehliyet e-Sınav tarihini belirle, ana sayfada kalan gününü ve hazırlık yüzdelerini takip edelim.</p>
+      <div class="preset-row">
+        <button class="chip" data-days="7">+7 Gün</button>
+        <button class="chip" data-days="15">+15 Gün</button>
+        <button class="chip" data-days="30">+30 Gün</button>
+        <button class="chip" data-days="45">+45 Gün</button>
+      </div>
+      <input type="date" id="examDateInput" class="date-input" aria-label="Sınav tarihi" />
+      <div class="topic-modal-actions">
+        <button class="btn btn-primary btn-full" id="btnSaveExamDate">Tarihi Kaydet</button>
+        <button class="btn btn-outline btn-full hidden" id="btnClearExamDate">Tarihi Kaldır</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 50 Soru Haritası Modalı -->
+  <div class="modal-backdrop hidden" id="examGridModal" role="dialog" aria-modal="true" aria-labelledby="examGridTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="closeExamGridModal" aria-label="Kapat">✕</button>
+      <h3 id="examGridTitle">Soru Haritası (50 Soru)</h3>
+      <div class="grid-legend">
+        <span><i class="dot dot-ans"></i> Cevaplandı</span>
+        <span><i class="dot dot-flag"></i> İşaretli</span>
+        <span><i class="dot dot-empty"></i> Boş</span>
+      </div>
+      <div class="exam-full-grid" id="examFullGrid"></div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./signs.js"></script>
+  <script src="./content.js"></script>
+  <script src="./extra_content.js"></script>
+  <script src="./effects.js"></script>
+  <script src="./admob-bridge.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

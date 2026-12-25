@@ -1,0 +1,19 @@
+{
+  "name": "ehliyet-kartim",
+  "version": "1.0.0",
+  "description": "Ehliyet Kartım — MEB e-Sınav Akıllı Bilgi Kartları, 50 Soruluk Deneme ve Levha Avı",
+  "private": true,
+  "scripts": {
+    "prepare-www": "node prepare-www.mjs",
+    "android:setup": "npm run prepare-www && npx cap add android && node configure-android.mjs && npx cap sync android",
+    "android:sync": "npm run prepare-www && node configure-android.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
