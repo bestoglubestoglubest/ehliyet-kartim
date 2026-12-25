@@ -1,4 +1,4 @@
-name: Android APK & AAB Derle (Ehliyet Kartım)
+name: Android APK & AAB Derle (Ehliyet Sınavı 2027)
 
 on:
   workflow_dispatch:
@@ -44,16 +44,17 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
-            jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            echo "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > release.keystore
+            ALIAS=$(keytool -list -storetype PKCS12 -keystore release.keystore -storepass "$KEYSTORE_PASSWORD" | grep "PrivateKeyEntry" | head -n 1 | cut -d',' -f1)
+            echo "Imzalama alias bulundu: $ALIAS"
+            jarsigner -verbose -storetype PKCS12 -sigalg SHA256withRSA -digestalg SHA-256 \
               -keystore release.keystore \
               -storepass "$KEYSTORE_PASSWORD" \
-              -keypass "$KEY_PASSWORD" \
-              android/app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+              -keypass "$KEYSTORE_PASSWORD" \
+              android/app/build/outputs/bundle/release/app-release.aab "$ALIAS"
+            jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab
           else
             echo "Keystore henuz tanimlanmamis, imzasiz AAB hazirlandi."
           fi
@@ -61,11 +62,11 @@ jobs:
       - name: APK dosyasini indirilebilir yap
         uses: actions/upload-artifact@v4
         with:
-          name: EhliyetKartim-Test-APK
+          name: Ehliyet2027-Test-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Play Store AAB paketini indirilebilir yap
         uses: actions/upload-artifact@v4
         with:
-          name: EhliyetKartim-PlayStore-AAB
+          name: Ehliyet2027-PlayStore-AAB
           path: android/app/build/outputs/bundle/release/app-release.aab
