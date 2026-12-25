@@ -1,0 +1,68 @@
+name: Android APK & AAB Derle (Ehliyet Kartım)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Bagimliliklari yukle
+        run: npm install
+
+      - name: Android projesini olustur ve senkronize et
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+        run: npm run android:setup
+
+      - name: Test icin APK derle
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Play Store icin AAB derle
+        working-directory: android
+        run: ./gradlew bundleRelease
+
+      - name: Release AAB imzala (Keystore secret tanimliysa)
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore release.keystore \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            android/app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
+
+      - name: APK dosyasini indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: EhliyetKartim-Test-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Play Store AAB paketini indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: EhliyetKartim-PlayStore-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
