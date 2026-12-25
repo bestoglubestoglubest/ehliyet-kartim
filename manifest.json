@@ -1,6 +1,6 @@
 {
-  "name": "Ehliyet Kartım — Akıllı Sınav Kartları",
-  "short_name": "Ehliyet Kartım",
+  "name": "Ehliyet Sınavı 2027 — e-Sınav",
+  "short_name": "Ehliyet 2027",
   "description": "MEB Ehliyet e-Sınavı için akıllı bilgi kartları, trafik levhaları, mini testler ve yanlış tekrar sistemi.",
   "start_url": "./index.html",
   "display": "standalone",

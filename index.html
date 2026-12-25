@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1D4ED8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ehliyet Kartım — Akıllı Sınav Kartları</title>
+  <title>Ehliyet Sınavı 2027 — e-Sınav</title>
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -21,8 +21,8 @@
           <img src="./icon-192.png" alt="" />
         </div>
         <div>
-          <h1 class="brand-title">Ehliyet Kartım</h1>
-          <p class="brand-sub" id="topbarSubtitle">MEB e-Sınav Akıllı Hazırlık</p>
+          <h1 class="brand-title">Ehliyet Sınavı 2027</h1>
+          <p class="brand-sub" id="topbarSubtitle">e-Sınav Akıllı Hazırlık</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -123,15 +123,15 @@
         </div>
         <div class="category-list" id="homeCategoryList"></div>
 
-        <!-- Reklamsız Pro Teaser (Gelir Modeli) -->
-        <div class="pro-card" id="openProModalBtn" role="button" tabindex="0">
-          <div class="pro-badge">PRO</div>
+        <!-- 50 Soruluk e-Sınav Kısayol Kartı -->
+        <button class="pro-card" id="homeExamPromoBtn">
+          <div class="pro-badge">e-SINAV</div>
           <div class="pro-text">
-            <strong>Reklamsız Çalış + 500 Ekstra Çıkmış Soru</strong>
-            <span>Tek seferlik paketle dikkatin dağılmadan hazırlan</span>
+            <strong>50 Soruluk Gerçek MEB Simülasyonu</strong>
+            <span>45 dk süre ve ders bazlı karne ile kendini test et</span>
           </div>
           <span class="pro-arrow">›</span>
-        </div>
+        </button>
       </section>
 
       <!-- 2. KARTLAR (SWIPE FLASHCARDS) -->
@@ -481,13 +481,6 @@
 
     </main>
 
-    <!-- AdMob Banner Alanı (Play Store'da gerçek reklam birimi buraya bağlanır) -->
-    <div class="ad-banner" id="adBanner" role="region" aria-label="Reklam Alanı">
-      <span class="ad-tag">REKLAM</span>
-      <span class="ad-copy">AdMob Test Banner • Play Store'da gelir alanı</span>
-      <button class="ad-remove" id="adRemoveBtn">Kaldır</button>
-    </div>
-
     <!-- Alt Navigasyon Çubuğu -->
     <nav class="bottom-nav" aria-label="Alt Menü">
       <button class="nav-item active" data-view="home">
@@ -510,24 +503,7 @@
     </nav>
   </div>
 
-  <!-- PRO / Reklamsız Modal -->
-  <div class="modal-backdrop hidden" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
-    <div class="modal-sheet">
-      <button class="modal-close" id="closeProModal" aria-label="Kapat">✕</button>
-      <div class="modal-pro-pill">EHLİYET KARTIM PRO</div>
-      <h3 id="proModalTitle">Sınavı İlk Seferde Geç</h3>
-      <ul class="pro-features">
-        <li>✓ Tüm banner ve geçiş reklamlarını kalıcı kaldır</li>
-        <li>✓ 500+ güncel MEB çıkmış soru ve animasyonlu levha seti</li>
-        <li>✓ Gerçek zamanlı 50 soruluk e-Sınav simülasyonu</li>
-        <li>✓ İnternetsiz (offline) sınırsız kullanım</li>
-      </ul>
-      <button class="btn btn-primary btn-full" id="btnSimulatePro">Önizleme: Tek Seferlik ₺79,90</button>
-      <p class="modal-note">Play Store sürümünde Google Play Faturalandırma ile aktif olacaktır.</p>
-    </div>
-  </div>
-
-  <!-- Konu Tekrar Seçim Modalı (Aynı konuda hem kart hem soru varsa) -->
+  <!-- Konu Tekrar Seçim Modalı -->
   <div class="modal-backdrop hidden" id="topicReviewModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
     <div class="modal-sheet">
       <button class="modal-close" id="closeTopicModal" aria-label="Kapat">✕</button>

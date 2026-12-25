@@ -5,7 +5,7 @@ const root = process.cwd();
 const manifestPath = path.join(root, 'android/app/src/main/AndroidManifest.xml');
 
 const admobAppId =
-  process.env.ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713';
+  process.env.ADMOB_APP_ID || 'ca-app-pub-6384334913403199~5648846561';
 
 if (fs.existsSync(manifestPath)) {
   let xml = fs.readFileSync(manifestPath, 'utf8');

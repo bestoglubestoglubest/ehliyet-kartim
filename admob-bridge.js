@@ -1,16 +1,10 @@
-// Google AdMob & Capacitor Köprüsü
-// Web tarayıcıda sessizce önizleme modunda kalır; Android (Capacitor) paketinde gerçek AdMob reklamlarını çalıştırır.
 (() => {
   'use strict';
 
-  // Google AdMob hesabını açtığında aşağıdaki 2 kimliği kendi gerçek reklam birimi ID'lerinle değiştir
-  // ve IS_TESTING değerini false yap:
   const ADMOB_CONFIG = {
-    IS_TESTING: true,
-    // Google resmi Android test kimlikleri (test sırasında kendi hesabının banlanmasını önler)
-    BANNER_ID: 'ca-app-pub-3940256099942544/6300978111',
-    INTERSTITIAL_ID: 'ca-app-pub-3940256099942544/1033173712',
-    // Kullanıcıyı bunaltmamak için her 2 test/sınav bitişinde 1 geçiş reklamı göster
+    IS_TESTING: false,
+    BANNER_ID: 'ca-app-pub-6384334913403199/8765964498',
+    INTERSTITIAL_ID: 'ca-app-pub-6384334913403199/4283794003',
     INTERSTITIAL_EVERY_N_TESTS: 2
   };
 
@@ -45,8 +39,7 @@
         isTesting: ADMOB_CONFIG.IS_TESTING
       });
       bannerVisible = true;
-      const webPlaceholder = document.getElementById('adBanner');
-      if (webPlaceholder) webPlaceholder.classList.add('hidden');
+      document.body.classList.add('has-native-banner');
     } catch {
       // Çevrimdışıysa sessizce devam et
     }
@@ -58,6 +51,7 @@
     try {
       await AdMob.hideBanner();
       bannerVisible = false;
+      document.body.classList.remove('has-native-banner');
     } catch {
       // ignore
     }

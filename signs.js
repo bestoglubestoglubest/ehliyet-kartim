@@ -56,14 +56,16 @@ window.TRAFFIC_SIGNS = {
   sollama_yasak: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Öndeki Taşıtı Geçmek Yasaktır">
       <circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#DC2626" stroke-width="11"/>
-      <rect x="27" y="54" width="26" height="18" rx="4" fill="#DC2626"/>
-      <rect x="31" y="45" width="18" height="10" rx="3" fill="#DC2626"/>
-      <circle cx="33" cy="74" r="4" fill="#DC2626"/>
-      <circle cx="47" cy="74" r="4" fill="#DC2626"/>
-      <rect x="67" y="54" width="26" height="18" rx="4" fill="#111827"/>
-      <rect x="71" y="45" width="18" height="10" rx="3" fill="#111827"/>
-      <circle cx="73" cy="74" r="4" fill="#111827"/>
-      <circle cx="87" cy="74" r="4" fill="#111827"/>
+      <rect x="26" y="55" width="28" height="17" rx="4" fill="#DC2626"/>
+      <path d="M30 55 L34 44 H46 L50 55 Z" fill="#DC2626"/>
+      <rect x="34" y="47" width="12" height="6" rx="1.5" fill="#FFFFFF"/>
+      <rect x="29" y="71" width="6" height="6" rx="2" fill="#DC2626"/>
+      <rect x="45" y="71" width="6" height="6" rx="2" fill="#DC2626"/>
+      <rect x="66" y="55" width="28" height="17" rx="4" fill="#111827"/>
+      <path d="M70 55 L74 44 H86 L90 55 Z" fill="#111827"/>
+      <rect x="74" y="47" width="12" height="6" rx="1.5" fill="#FFFFFF"/>
+      <rect x="69" y="71" width="6" height="6" rx="2" fill="#111827"/>
+      <rect x="85" y="71" width="6" height="6" rx="2" fill="#111827"/>
     </svg>`,
 
   park_yasak: `
@@ -82,10 +84,13 @@ window.TRAFFIC_SIGNS = {
   kaygan_yol: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Kaygan Yol">
       <polygon points="60,12 110,102 10,102" fill="#FFFFFF" stroke="#DC2626" stroke-width="10" stroke-linejoin="round"/>
-      <rect x="46" y="46" width="28" height="14" rx="3" fill="#111827"/>
-      <rect x="50" y="39" width="20" height="9" rx="2" fill="#111827"/>
-      <path d="M47 64 Q39 74 52 82 T44 94" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-      <path d="M73 64 Q65 74 78 82 T70 94" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+      <rect x="46" y="49" width="28" height="13" rx="3" fill="#111827"/>
+      <path d="M50 49 L53 40 H67 L70 49 Z" fill="#111827"/>
+      <rect x="54" y="42.5" width="12" height="5" rx="1" fill="#FFFFFF"/>
+      <rect x="49" y="61" width="5" height="5" rx="1.5" fill="#111827"/>
+      <rect x="66" y="61" width="5" height="5" rx="1.5" fill="#111827"/>
+      <path d="M51 69 C42 75 58 83 45 93" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+      <path d="M69 69 C60 75 76 83 63 93" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
     </svg>`,
 
   yaya_gecidi: `
@@ -108,10 +113,14 @@ window.TRAFFIC_SIGNS = {
   donel_kavsak: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Dönel Kavşak Yaklaşımı">
       <polygon points="60,12 110,102 10,102" fill="#FFFFFF" stroke="#DC2626" stroke-width="10" stroke-linejoin="round"/>
-      <circle cx="60" cy="70" r="16" fill="none" stroke="#111827" stroke-width="6" stroke-dasharray="22 11"/>
-      <polygon points="56,50 67,54 58,61" fill="#111827"/>
-      <polygon points="75,78 70,67 64,77" fill="#111827"/>
-      <polygon points="44,72 52,80 54,69" fill="#111827"/>
+      <g transform="translate(60,72)">
+        <path d="M-12,-14 A18,18 0 0,1 14,-11" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>
+        <polygon points="10,-18 20,-8 8,-5" fill="#111827"/>
+        <path d="M17,2 A18,18 0 0,1 0,18" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>
+        <polygon points="5,12 -6,19 4,24" fill="#111827"/>
+        <path d="M-12,13 A18,18 0 0,1 -16,-6" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>
+        <polygon points="-22,-2 -15,-14 -10,-2" fill="#111827"/>
+      </g>
     </svg>`,
 
   mecburi_saga: `
@@ -212,9 +221,11 @@ window.TRAFFIC_SIGNS = {
   emniyet_kemeri: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Emniyet Kemeri İkaz Lambası">
       <rect x="8" y="8" width="104" height="104" rx="22" fill="#111827"/>
-      <circle cx="60" cy="34" r="9" fill="#EF4444"/>
-      <path d="M44 54 C44 48 50 46 60 46 C70 46 76 48 76 54 L78 86 H42 Z" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-linejoin="round"/>
-      <line x1="42" y1="48" x2="78" y2="82" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="62" cy="31" r="9.5" fill="#EF4444"/>
+      <path d="M40 88 L46 47 C47 42 52 40 57 42 L68 48 L79 70 L90 70 C94 70 96 74 95 78 L88 88 Z" fill="#EF4444" opacity="0.22"/>
+      <path d="M36 44 L42 86 H84" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 48 L50 74 H76 L86 90" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="46" y1="45" x2="77" y2="78" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
     </svg>`,
 
   motor_ariza: `
@@ -237,31 +248,46 @@ window.TRAFFIC_SIGNS = {
   korna_yasak: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Sesli İkaz Cihazı Kullanmak Yasaktır">
       <circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#DC2626" stroke-width="11"/>
-      <path d="M34 62 H56 L78 46 V78 L56 62" fill="#111827"/>
-      <circle cx="33" cy="62" r="7" fill="#111827"/>
-      <line x1="25" y1="25" x2="95" y2="95" stroke="#DC2626" stroke-width="10" stroke-linecap="round"/>
+      <g transform="rotate(-14 60 60)">
+        <rect x="26" y="55" width="9" height="12" rx="3" fill="#111827"/>
+        <path d="M34 58 H62 L87 42 V80 L62 64 H34 Z" fill="#111827"/>
+        <path d="M45 64 C45 77 65 77 65 64" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/>
+        <ellipse cx="88" cy="61" rx="3.5" ry="19" fill="#111827"/>
+      </g>
+      <line x1="25" y1="25" x2="95" y2="95" stroke="#DC2626" stroke-width="9.5" stroke-linecap="round"/>
     </svg>`,
 
   hiz_siniri_sonu: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Azami Hız Sınırlaması Sonu 50">
+      <defs>
+        <clipPath id="clipHizSonu">
+          <circle cx="60" cy="60" r="47"/>
+        </clipPath>
+      </defs>
       <circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#111827" stroke-width="6"/>
-      <text x="60" y="74" text-anchor="middle" fill="#6B7280" font-family="Arial, sans-serif" font-weight="900" font-size="42">50</text>
-      <line x1="30" y1="90" x2="90" y2="30" stroke="#111827" stroke-width="5"/>
-      <line x1="24" y1="84" x2="84" y2="24" stroke="#111827" stroke-width="4"/>
-      <line x1="36" y1="96" x2="96" y2="36" stroke="#111827" stroke-width="4"/>
+      <text x="60" y="75" text-anchor="middle" fill="#6B7280" font-family="Arial, sans-serif" font-weight="900" font-size="42">50</text>
+      <g clip-path="url(#clipHizSonu)">
+        <line x1="20" y1="100" x2="100" y2="20" stroke="#111827" stroke-width="4.5"/>
+        <line x1="13" y1="93" x2="93" y2="13" stroke="#111827" stroke-width="3.5"/>
+        <line x1="27" y1="107" x2="107" y2="27" stroke="#111827" stroke-width="3.5"/>
+      </g>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#111827" stroke-width="6"/>
     </svg>`,
 
   hemzemin_gecit: `
     <svg viewBox="0 0 120 120" class="sign-svg" aria-label="Kontrolsüz Demiryolu Hemzemin Geçidi">
       <polygon points="60,12 110,102 10,102" fill="#FFFFFF" stroke="#DC2626" stroke-width="10" stroke-linejoin="round"/>
-      <rect x="40" y="64" width="40" height="17" rx="3" fill="#111827"/>
-      <rect x="64" y="53" width="14" height="13" rx="2" fill="#111827"/>
-      <rect x="44" y="54" width="7" height="11" fill="#111827"/>
-      <circle cx="46" cy="84" r="5" fill="#111827"/>
-      <circle cx="58" cy="84" r="5" fill="#111827"/>
-      <circle cx="72" cy="84" r="5" fill="#111827"/>
-      <circle cx="48" cy="46" r="4" fill="#6B7280"/>
-      <circle cx="55" cy="41" r="3.5" fill="#9CA3AF"/>
+      <rect x="42" y="68" width="38" height="15" rx="2.5" fill="#111827"/>
+      <rect x="65" y="57" width="15" height="13" rx="2" fill="#111827"/>
+      <rect x="68" y="60" width="9" height="6" rx="1" fill="#FFFFFF"/>
+      <rect x="46" y="57" width="7" height="12" rx="1" fill="#111827"/>
+      <polygon points="36,83 42,74 42,83" fill="#111827"/>
+      <circle cx="48" cy="86" r="4.8" fill="#111827"/>
+      <circle cx="60" cy="86" r="4.8" fill="#111827"/>
+      <circle cx="73" cy="86" r="5.5" fill="#111827"/>
+      <circle cx="52" cy="51" r="3.2" fill="#4B5563"/>
+      <circle cx="58" cy="46" r="4" fill="#6B7280"/>
+      <circle cx="65" cy="43" r="3.5" fill="#9CA3AF"/>
     </svg>`,
 
   kamyon_giremez: `

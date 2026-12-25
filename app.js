@@ -142,7 +142,6 @@
     $('#streakCount').textContent = state.streak;
     document.body.classList.toggle('dark', state.darkMode);
     $('#themeToggle').textContent = state.darkMode ? '☀️' : '🌙';
-    $('#adBanner').classList.toggle('hidden', state.isPro);
     if (window.SoundFX) window.SoundFX.enabled = state.soundEnabled !== false;
 
     const soundBtn = $('#btnSettingsSound');
@@ -1430,7 +1429,6 @@
     // Klavye kısayolları (masaüstü test & erişilebilirlik)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        $('#proModal').classList.add('hidden');
         $('#examDateModal').classList.add('hidden');
         $('#examGridModal').classList.add('hidden');
         closeTopicReviewChoice();
@@ -1560,22 +1558,10 @@
       startQuiz(`wrong:${catId}`);
     });
 
-    // PRO Modal
-    const openPro = () => $('#proModal').classList.remove('hidden');
-    const closePro = () => $('#proModal').classList.add('hidden');
-    $('#openProModalBtn').addEventListener('click', openPro);
-    $('#adRemoveBtn').addEventListener('click', openPro);
-    $('#closeProModal').addEventListener('click', closePro);
-    $('#proModal').addEventListener('click', (e) => {
-      if (e.target === $('#proModal')) closePro();
-    });
-    $('#btnSimulatePro').addEventListener('click', () => {
-      state.isPro = !state.isPro;
-      saveState();
-      renderHeader();
-      if (window.AdManager) window.AdManager.setPro(state.isPro);
-      closePro();
-      showToast(state.isPro ? '👑 Pro önizleme açıldı (Reklam gizlendi)' : 'Ücretsiz sürüme dönüldü');
+    // Ana Sayfa 50 Soruluk e-Sınav kısayolu
+    $('#homeExamPromoBtn').addEventListener('click', () => {
+      switchView('quiz');
+      startFullExam();
     });
   };
 
@@ -1583,5 +1569,5 @@
   setupCardGestures();
   bindEvents();
   renderHome();
-  if (window.AdManager) window.AdManager.init(state.isPro);
+  if (window.AdManager) window.AdManager.init(false);
 })();
